@@ -9,7 +9,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22 }
-      - run: npm install
+      # --ignore-scripts: no dependency install script runs in CI (npm worm class); verified build + schema + tests need none.
+      - run: npm ci --ignore-scripts
       - run: npm run check:no-private-dep
       - run: npm run build
       - name: bin entry must start with a shebang (0.1.0 shipped without one — npx ran it with sh; 0.1.1's silent-exit through the .bin symlink is covered by the packed-install test in src/cli.test.ts under npm test)
